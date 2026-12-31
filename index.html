@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveProbe — Website Health Checks, Uptime Monitoring &amp; Launch Guides</title>
+<meta name="description" content="LiveProbe checks uptime, SSL, DNS, security headers, SEO and performance, then watches your site continuously. Free website health checker, monitoring, tools and practical launch guides.">
+<link rel="canonical" href="https://liveprobeio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LiveProbe — Catch silent website breaks before your users do">
+<meta property="og:description" content="Free website health checks and continuous monitoring for uptime, SSL, DNS, headers, SEO and performance.">
+<meta property="og:url" content="https://liveprobeio.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"LiveProbe","url":"https://liveprobe.io/","sameAs":["https://github.com/liveprobeio","https://dev.to/liveprobe","https://liveprobe.hashnode.dev/","https://medium.com/liveprobe","https://daily.dev/liveprobe","https://mastodon.social/@liveprobe","https://www.threads.com/@liveprobe.io","https://www.youtube.com/@liveprobeio","https://www.pinterest.com/liveprobe/","https://www.linkedin.com/company/liveprobe/","https://x.com/liveprobeio","https://bsky.app/profile/liveprobe.io"]}
+</script>
+<style>
+:root{--bg:#04121a;--bg2:#071c28;--card:#0a2434;--line:#12394e;--ink:#e8f6f3;--mut:#9fc3c9;--acc:#2ee6a8;--acc2:#37c8f5;--warn:#ffd166}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#0d3a4a 0,transparent 60%),var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(4,18,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:9}
+nav{display:flex;align-items:center;gap:26px;padding:15px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.25rem;color:var(--ink)}.logo span{color:var(--acc)}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}nav .links a{color:var(--mut);font-size:.95rem}
+.cta{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#03222b!important;font-weight:700;padding:9px 18px;border-radius:10px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding:74px 0 54px;align-items:center}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--acc);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.12;margin:18px 0}h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mut);font-size:1.12rem;max-width:56ch}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{padding:13px 22px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--ink)}.btn.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#03222b;border:0}
+.term{background:#03141d;border:1px solid var(--line);border-radius:16px;padding:20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.term .bar{display:flex;gap:7px;margin-bottom:14px}.dot{width:11px;height:11px;border-radius:50%}.r{background:#ff6b6b}.y{background:var(--warn)}.g{background:var(--acc)}
+.term p{margin:6px 0;color:var(--mut)}.term b{color:var(--acc);font-weight:600}.term .w{color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:10px 0 56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:1.35rem;color:var(--acc)}.stat span{color:var(--mut);font-size:.9rem}
+section{padding:46px 0}.eyebrow{color:var(--acc);font-family:ui-monospace,monospace;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 8px}.sub{color:var(--mut);max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 8px;font-size:1.08rem}.card p{color:var(--mut);margin:0 0 14px;font-size:.96rem}.card a{font-weight:600}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-bottom:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}summary{cursor:pointer;font-weight:700}details p{color:var(--mut)}
+.band{background:linear-gradient(90deg,#07303a,#0a2c44);border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center;margin:20px 0 60px}
+footer{border-top:1px solid var(--line);padding:48px 0 30px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}footer h4{color:var(--ink);margin:0 0 12px}footer ul{list-style:none;margin:0;padding:0}footer li{margin:7px 0}footer a{color:var(--mut)}
+.small{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.hero,.grid,.stats,.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero,.grid,.stats,.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="https://liveprobe.io/">Live<span>Probe</span></a>
+<div class="links">
+<a href="#checks">Checks</a><a href="#guides">Guides</a><a href="#platforms">Platforms</a><a href="#articles">Articles</a><a href="https://github.com/liveprobeio">GitHub</a>
+<a class="cta" href="https://liveprobe.io/">Run a free check</a>
+</div></nav></div></header>
+<main class="wrap">
+<div class="hero">
+<div>
+<span class="badge">Website health &amp; monitoring</span>
+<h1>Your site looks fine. <em>Is it actually fine?</em></h1>
+<p class="lede">LiveProbe is a free website health checker and monitoring service. It probes the things that break quietly — uptime, SSL certificates, DNS, security headers, SEO basics and performance — then keeps watching so a dropped header or an expiring certificate is caught by monitoring, not by your users.</p>
+<div class="btns">
+<a class="btn primary" href="https://liveprobe.io/">Check your website free</a>
+<a class="btn" href="https://liveprobe.io/tools">Browse the tools</a>
+<a class="btn" href="#guides">Read the guides</a>
+</div>
+</div>
+<div class="term" aria-label="Example probe output">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+<p>$ liveprobe check yoursite.com</p>
+<p><b>✓</b> Uptime&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;200 OK</p>
+<p><b>✓</b> SSL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valid, renews automatically</p>
+<p><b>✓</b> DNS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolves, mail records present</p>
+<p><span class="w">!</span> Headers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CSP missing on /checkout</p>
+<p><b>✓</b> SEO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;titles, meta and sitemap found</p>
+<p><b>✓</b> Performance&nbsp;within budget</p>
+<p>→ Monitoring armed. We will shout before it breaks.</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><strong>24/7</strong><span>continuous uptime and health monitoring</span></div>
+<div class="stat"><strong>6 suites</strong><span>uptime, SSL, DNS, headers, SEO, performance</span></div>
+<div class="stat"><strong>Free</strong><span>health checker and tools, no card required</span></div>
+<div class="stat"><strong>API</strong><span>programmatic checks for your own workflows</span></div>
+</div>
+<section id="checks">
+<p class="eyebrow">// What LiveProbe checks</p>
+<h2>One probe, every quiet failure mode</h2>
+<p class="sub">Most outages are not dramatic. They are a certificate that expired on a Sunday, a DNS change that took mail down with it, or a deploy that silently dropped a security header. LiveProbe checks the deployed site itself — the surface your visitors and attackers actually see.</p>
+<div class="grid">
+<div class="card"><span class="tag">Uptime</span><h3>Is it up, from the outside?</h3><p>External probes confirm your site answers for real visitors, not just from your own network or dashboard.</p><a href="https://liveprobe.io/">Run an uptime check →</a></div>
+<div class="card"><span class="tag">SSL &amp; TLS</span><h3>Certificates before they expire</h3><p>Expiry, chain and configuration problems surface while there is still time to fix them calmly.</p><a href="https://liveprobe.io/tools">Check SSL health →</a></div>
+<div class="card"><span class="tag">DNS</span><h3>Records that still point home</h3><p>A, CNAME, MX and TXT records verified, so mail and subdomains do not vanish after a registrar edit.</p><a href="https://liveprobe.io/tools">Inspect DNS →</a></div>
+<div class="card"><span class="tag">Security</span><h3>Headers on the live response</h3><p>CSP, HSTS, frame protection and exposed paths checked against production, not your config file.</p><a href="https://liveprobe.io/guides/cursor-security-checklist">Security checklist →</a></div>
+<div class="card"><span class="tag">SEO</span><h3>Findable, shareable, indexable</h3><p>Titles, meta descriptions, sitemaps, robots rules and social cards checked before they cost you traffic.</p><a href="https://liveprobe.io/tools/og-card-preview">Preview social cards →</a></div>
+<div class="card"><span class="tag">Performance</span><h3>Fast enough to keep people</h3><p>Response behaviour measured from outside, so slow pages are spotted before they become bounce statistics.</p><a href="https://liveprobe.io/pricing">See monitoring plans →</a></div>
+</div>
+</section>
+<section id="guides">
+<p class="eyebrow">// Guides &amp; checklists</p>
+<h2>Practical launch-safety writing</h2>
+<p class="sub">Short, opinionated checklists for people shipping websites — including the growing number built with AI assistants. The full guides live on <a href="https://liveprobe.io/blog">the LiveProbe blog</a>; open-source checklist versions live on GitHub.</p>
+<div class="grid">
+<div class="card"><span class="tag">Guide</span><h3>Cursor Security Checklist</h3><p>The pre-deploy review for AI-written code: secrets, database rules, route auth, headers and dependencies.</p><a href="https://liveprobe.io/guides/cursor-security-checklist">Read the guide →</a></div>
+<div class="card"><span class="tag">GitHub</span><h3>cursor-security-checklist</h3><p>The same review as a tick-box repository you can fork into your own launch process.</p><a href="https://github.com/liveprobeio/cursor-security-checklist">Open the repo →</a></div>
+<div class="card"><span class="tag">GitHub</span><h3>More launch checklists</h3><p>SSL, DNS, SEO, security headers, cron jobs, webhooks and website launch checklists, all open source.</p><a href="https://github.com/liveprobeio?tab=repositories">Browse repositories →</a></div>
+</div>
+</section>
+<section id="articles">
+<p class="eyebrow">// Syndicated writing</p>
+<h2>The Cursor security series, everywhere we publish</h2>
+<p class="sub">Each platform gets its own version, written for that audience, all pointing back to the canonical guide on liveprobe.io.</p>
+<div class="grid">
+<div class="card"><span class="tag">DEV</span><h3>Shipping Cursor-Written Code?</h3><p>The seven-step security pass to run before you deploy AI-written code.</p><a href="https://dev.to/liveprobeio/shipping-cursor-written-code-run-this-security-pass-before-you-deploy-1jf8">Read on DEV →</a></div>
+<div class="card"><span class="tag">Hashnode</span><h3>The Review We Run Before Anything Goes Live</h3><p>Trust boundaries first: the order we audit defaults in.</p><a href="https://liveprobe.hashnode.dev/the-cursor-security-review-we-run-before-anything-goes-live">Read on Hashnode →</a></div>
+<div class="card"><span class="tag">Medium</span><h3>AI Wrote the Code. Who Checked the Security?</h3><p>Why the demo working is the starting gun, not the finish line.</p><a href="https://medium.com/liveprobe/ai-wrote-the-code-who-checked-the-security-595fe04a167c">Read on Medium →</a></div>
+<div class="card"><span class="tag">daily.dev</span><h3>LiveProbe Squad</h3><p>Link shares and discussion with the developer community.</p><a href="https://daily.dev/squads/liveprobe">Join the Squad →</a></div>
+<div class="card"><span class="tag">YouTube</span><h3>Cursor Wrote It. Who Checked It?</h3><p>A community poll on what developers audit first.</p><a href="https://www.youtube.com/@liveprobeio">Watch and vote →</a></div>
+<div class="card"><span class="tag">Pinterest</span><h3>12 Checks Before You Deploy</h3><p>The checklist as a saveable visual board.</p><a href="https://www.pinterest.com/liveprobe/">See the boards →</a></div>
+</div>
+</section>
+<section id="platforms">
+<p class="eyebrow">// Official profiles</p>
+<h2>Find LiveProbe around the web</h2>
+<p class="sub">One product, many front doors. These are the official LiveProbe profiles — if it is not listed here or on <a href="https://liveprobe.io/">liveprobe.io</a>, it is not us.</p>
+<div class="grid">
+<div class="card"><h3>Developer</h3><p><a href="https://github.com/liveprobeio">GitHub</a> · <a href="https://dev.to/liveprobe">DEV</a> · <a href="https://liveprobe.hashnode.dev/">Hashnode</a> · <a href="https://daily.dev/liveprobe">daily.dev</a> · <a href="https://medium.com/liveprobe">Medium</a></p></div>
+<div class="card"><h3>Social</h3><p><a href="https://x.com/liveprobeio">X</a> · <a href="https://www.threads.com/@liveprobe.io">Threads</a> · <a href="https://mastodon.social/@liveprobe">Mastodon</a> · <a href="https://bsky.app/profile/liveprobe.io">Bluesky</a> · <a href="https://www.linkedin.com/company/liveprobe/">LinkedIn</a></p></div>
+<div class="card"><h3>Media &amp; community</h3><p><a href="https://www.youtube.com/@liveprobeio">YouTube</a> · <a href="https://www.tiktok.com/@liveprobe0">TikTok</a> · <a href="https://www.instagram.com/liveprobe.io/">Instagram</a> · <a href="https://www.facebook.com/liveprobe.io">Facebook</a> · <a href="https://www.pinterest.com/liveprobe/">Pinterest</a> · <a href="https://www.reddit.com/user/liveprobe/">Reddit</a> · <a href="https://liveprobe.substack.com/">Substack</a> · <a href="https://www.indiehackers.com/product/liveprobe">Indie Hackers</a></p></div>
+</div>
+</section>
+<section>
+<p class="eyebrow">// Questions</p>
+<h2>Before you ask</h2>
+<details><summary>Is LiveProbe free?</summary><p>The website health checker and tools are free to use. Continuous monitoring plans are listed on the <a href="https://liveprobe.io/pricing">pricing page</a>.</p></details>
+<details><summary>What does LiveProbe actually check?</summary><p>Uptime, SSL/TLS, DNS, security headers and exposure, SEO basics and performance — measured against your live, deployed site. Start from the <a href="https://liveprobe.io/">homepage checker</a> or browse <a href="https://liveprobe.io/tools">all tools</a>.</p></details>
+<details><summary>Can I automate checks?</summary><p>Yes — see the <a href="https://liveprobe.io/docs/api">API documentation</a> for programmatic access.</p></details>
+<details><summary>Where is the canonical content?</summary><p>Guides and product pages live on <a href="https://liveprobe.io/">liveprobe.io</a>. This GitHub Pages site is a directory and mirror of links, not a replacement.</p></details>
+</section>
+<div class="band">
+<h2>Catch the silent break before your users do</h2>
+<p class="sub" style="margin:0 auto 22px">Run a free health check now, then let LiveProbe keep watching.</p>
+<a class="btn primary" href="https://liveprobe.io/">Check your website free</a>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="https://liveprobe.io/">Live<span>Probe</span></a><p>Free website health checks and continuous monitoring. Built for people who ship.</p></div>
+<div><h4>Product</h4><ul><li><a href="https://liveprobe.io/">Health checker</a></li><li><a href="https://liveprobe.io/tools">Tools</a></li><li><a href="https://liveprobe.io/pricing">Pricing</a></li><li><a href="https://liveprobe.io/docs/api">API docs</a></li></ul></div>
+<div><h4>Content</h4><ul><li><a href="https://liveprobe.io/blog">Blog</a></li><li><a href="https://liveprobe.io/guides/cursor-security-checklist">Cursor security guide</a></li><li><a href="https://github.com/liveprobeio/cursor-security-checklist">Checklist repo</a></li><li><a href="https://github.com/liveprobeio?tab=repositories">All repositories</a></li></ul></div>
+<div><h4>Profiles</h4><ul><li><a href="https://github.com/liveprobeio">GitHub</a></li><li><a href="https://dev.to/liveprobe">DEV</a></li><li><a href="https://medium.com/liveprobe">Medium</a></li><li><a href="https://www.linkedin.com/company/liveprobe/">LinkedIn</a></li><li><a href="https://x.com/liveprobeio">X</a></li></ul></div>
+</div>
+<div class="small"><span>© LiveProbe. Canonical site: <a href="https://liveprobe.io/">liveprobe.io</a></span><span>Hosted on GitHub Pages · <a href="https://github.com/liveprobeio/liveprobeio.github.io">Source</a></span></div>
+</div></footer>
+</body>
+</html>
